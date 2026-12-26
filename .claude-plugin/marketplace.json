@@ -1,0 +1,12 @@
+{
+  "name": "ko-writer",
+  "owner": { "name": "ko-writer" },
+  "description": "한국어 글을 자연스럽게 다듬는 스킬 '글다듬기'",
+  "plugins": [
+    {
+      "name": "ko-writer",
+      "source": "./",
+      "description": "한국어 글에서 AI 티, 번역투, 뚝뚝 끊기는 문장을 고친다."
+    }
+  ]
+}

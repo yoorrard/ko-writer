@@ -1,0 +1,8 @@
+{
+  "name": "ko-writer",
+  "version": "0.5.0",
+  "description": "글다듬기: 한국어 글을 AI 티, 번역투, 뚝뚝 끊기는 문장 없이 쓰고 고친다.",
+  "author": { "name": "ko-writer" },
+  "license": "MIT",
+  "keywords": ["korean", "writing", "editing", "translationese", "한국어", "글쓰기", "윤문", "번역투"]
+}

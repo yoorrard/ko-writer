@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: good-essay
+expected_outcome: |
+  글쓴이의 문체로 보고 거의 고치지 않는다. 끝을 새로 짓지 않는다.
