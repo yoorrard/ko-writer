@@ -78,7 +78,7 @@ def rank(a, d):
             except (ValueError, AssertionError, KeyError) as z:
                 bad = (e, n, type(z).__name__, err[:80])
         return bad
-    todo = [(e, n) for e in texts(d) for n in range(a.judges)]
+    todo = [(e, n) for e in (a.only.split(",") if a.only else texts(d)) for n in range(a.judges)]
     with ThreadPoolExecutor(a.jobs) as pool:
         print("심사", len(todo), "못 읽음", [r for r in pool.map(one, todo) if r])
 

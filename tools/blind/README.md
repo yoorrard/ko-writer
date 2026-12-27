@@ -7,6 +7,7 @@
 | `newtexts.py` | 처음 보는 시험 글을 만든다 |
 | `blind.py` | 고치게 하고, 섞어서 한 편씩 읽힌다 |
 | `bench.py` | 처음부터 쓰게 하고, 나란히 놓고 순위를 매긴다. 고치기와 새로 쓰기에 다 쓴다 |
+| `pair.py` | 두 글을 나란히 놓고 읽는 사람처럼 하나를 고르게 한다. 사실인지는 따지지 않는다 |
 | `기준표.md` | `blind.py`의 심사자가 읽는 기준 |
 | `texts/` | 앞에서 이미 쓴 글 27편. 고치는 동안 확인하는 데만 쓰고 점수를 내는 데는 쓰지 않는다 |
 
@@ -18,6 +19,7 @@ python3 blind.py fix 새글 plain
 python3 blind.py fix 새글 kow --skill ../../skills/ko-writer
 python3 bench.py rank 새글 kow,plain
 python3 bench.py score 새글 --me kow -v
+python3 pair.py 새글 kow plain
 ```
 
 새로 쓰기는 묶음 이름을 `w`로 시작하고 `blind.py fix` 대신 `bench.py write`를 쓴다. 다른 스킬과 견주려면 그 스킬 폴더로 한 번 더 고치게 한다. 다른 스킬에 딸린 프로그램은 돌리지 않는다.
@@ -26,5 +28,6 @@ python3 bench.py score 새글 --me kow -v
 
 - `score`가 보여 주는 95% 범위에 0이 들어 있으면 나아졌다고 말하지 않는다.
 - 같은 글로 여러 판을 견주어 가장 높은 것을 고르면 운 좋은 결과를 뽑게 된다. 고른 뒤에는 처음 보는 글로 다시 잰다.
+- `bench.py rank`는 지어낸 곳을 깎고 `pair.py`는 깎지 않는다. 한쪽만 보면 속는다. 순위가 좋아도 덜 뽑힐 수 있고, 많이 뽑혀도 지어낸 글일 수 있다.
 - AI 심사자끼리도 취향이 다르고, 사람이 고른 것과도 자주 어긋난다. 사람이 고른 결과가 있으면 그것을 따른다.
 - 사람이 쓴 글과 다른 사람의 글은 이 저장소에 올리지 않는다.
