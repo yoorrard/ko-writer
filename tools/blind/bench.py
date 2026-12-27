@@ -86,7 +86,9 @@ def rank(a, d):
 def load(d, tag=""):
     for f in sorted((d / f"rank{tag}").glob("*.json")):
         x = json.loads(f.read_text(encoding="utf-8"))
-        yield f.stem.rsplit("-", 1)[0], x, {k: v for k, v in x["key"].items()}
+        for k in ("점수", "틀린 곳", "걸린 문장"):  # 심사자가 이름 앞뒤에 빈칸을 붙여 적을 때가 있다
+            x[k] = {l.strip(): v for l, v in x.get(k, {}).items()}
+        yield f.stem.rsplit("-", 1)[0], x, dict(x["key"])
 
 
 def boot(v):
