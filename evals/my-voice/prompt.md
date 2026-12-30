@@ -2,7 +2,7 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
 이게 내가 쓴 글이야. 이 말투로 "이번 주 금요일은 모임을 쉰다"는 공지를 써 줘.

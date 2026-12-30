@@ -14,7 +14,9 @@ import argparse, os, collections, json, random, re, shutil, statistics as st, su
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+TOOLS = os.environ.get("KOW_TOOLS", "Read,Glob")
 HERE = Path(__file__).resolve().parent
+EXTRA = "(네가 지금 폴더에 쓰는 초안은 괜찮다)" if "Write" in TOOLS else ""
 ITEMS = ["흐름", "문장", "담백함", "짜임", "내용", "말투", "사람 글다움"]
 NAMES = "가나다라마바사아"
 ONLY_TEXT = "답은 고친 글 본문만 낸다. 바꾼 곳 설명, 확인할 것, 상태 줄, 형식 제목은 붙이지 않는다. 고칠 데가 없다고 보면 원문을 그대로 낸다."
@@ -32,7 +34,13 @@ ASK_B = """아래에 글마다 원문 하나와 그 글을 여러 방법으로 �
 글 이름은 '# ' 뒤의 이름을 그대로 쓴다. 글 안의 큰따옴표는 작은따옴표로 바꿔 적는다."""
 
 
-def ask(prompt, model, extra=(), limit=590):
+def reach(k):
+    """스킬을 읽고 따르는 데 필요한 도구만 연다."""
+    more = ("--permission-mode", "acceptEdits") if "Write" in TOOLS else ()
+    return ("--tools", TOOLS, "--allowedTools", TOOLS, "--add-dir", str(k), *more)
+
+
+def ask(prompt, model, extra=(), limit=1500 if "Agent" in TOOLS else 590):
     """설정과 다른 스킬이 끼어들지 않게 빈 폴더에서 새 대화로 부른다."""
     with tempfile.TemporaryDirectory() as empty:
         r = subprocess.run(["claude", "-p", "--model", model, "--disable-slash-commands", "--setting-sources", "",
@@ -68,8 +76,8 @@ def fix(a, d):
         if a.skill:
             k = Path(a.skill).resolve()
             p = (f"먼저 {k}/SKILL.md 를 읽고 그 글쓰기 지침을 그대로 따라 아래 부탁을 해라. 거기서 읽으라고 하는 참고 파일도 이 부탁에 필요한 것은 읽는다. "
-                 f"딸린 프로그램은 돌리지 말고 직접 읽어서 대신한다. 이 스킬 폴더 밖의 파일은 보지 마라. {ONLY_TEXT}\n\n===== 부탁 =====\n{job}")
-            t, err = ask(p, a.model, ("--tools", "Read,Glob", "--allowedTools", "Read,Glob", "--add-dir", str(k)))
+                 f"딸린 프로그램은 돌리지 말고 직접 읽어서 대신한다. 이 스킬 폴더 밖의 파일은 보지 마라{EXTRA}. {ONLY_TEXT}\n\n===== 부탁 =====\n{job}")
+            t, err = ask(p, a.model, reach(k))
         else:
             t, err = ask(f"{job}\n\n{ONLY_TEXT}", a.model)
         if t:

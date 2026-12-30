@@ -2,7 +2,7 @@
 tags: [skill-creator]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
 거래처에 보낼 메일인데 좀 로봇 같아. 자연스럽게 해 줘.

@@ -11,7 +11,7 @@ import argparse, collections, json, random, re, statistics as st, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from blind import ask, clean, body, texts, NAMES, HERE
+from blind import ask, clean, body, texts, NAMES, HERE, EXTRA, reach
 
 ONLY = "답은 글 본문만 낸다. 되물을 수 없으니 바로 쓴다. 설명, 확인할 것, 상태 줄은 붙이지 않는다."
 LOOK = """읽는 사람의 처지에서 본다. 누가 썼는지 맞히는 것이 아니라 읽을 때 걸리는지, 그 글을 맡긴 사람이 그대로 쓰고 싶을지를 본다.
@@ -44,8 +44,8 @@ def write(a, d):
         if a.skill:
             k = Path(a.skill).resolve()
             p = (f"먼저 {k}/SKILL.md 를 읽고 그 글쓰기 지침을 그대로 따라 아래 부탁을 해라. 거기서 읽으라고 하는 참고 파일도 이 부탁에 필요한 것은 읽는다. "
-                 f"딸린 프로그램은 돌리지 말고 직접 읽어서 대신한다. 이 스킬 폴더 밖의 파일은 보지 마라. {ONLY}\n\n===== 부탁 =====\n{job}")
-            t, err = ask(p, a.model, ("--tools", "Read,Glob", "--allowedTools", "Read,Glob", "--add-dir", str(k)))
+                 f"딸린 프로그램은 돌리지 말고 직접 읽어서 대신한다. 이 스킬 폴더 밖의 파일은 보지 마라{EXTRA}. {ONLY}\n\n===== 부탁 =====\n{job}")
+            t, err = ask(p, a.model, reach(k))
         else:
             t, err = ask(f"{job}\n\n{ONLY}", a.model)
         if t:

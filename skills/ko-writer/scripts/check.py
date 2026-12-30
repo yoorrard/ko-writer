@@ -258,6 +258,8 @@ def find_words(text, more=()):
     return fix, look
 
 
+# '~하면'이 든 문장. '장면, 반면'처럼 '면'으로 끝나는 이름씨와 '그러면, 아니면'은 세지 않는다.
+IF = re.compile(r"(?<![가-힣])(?!(?:반|측|표|화|정|전|장|국|지|뒷|앞|옆|단|수|직|내|외|방|일|이|냉|라|쫄|그러|아니|왜냐하)면[ ,])[가-힣]*[가-힣]면(?=[ ,])")
 CAN = re.compile(r"수(?:도|가)? 있(?:습니다|다|어요|죠|지요|을 것(?:입니다|이다)|을 거예요)[.!)\"'”’]*$")
 DAY = re.compile(r"(?:(\d{4})\s?[년.]\s*)?(\d{1,2})\s?[월.]\s*(\d{1,2})\s?[일.]?,?\s*(?:\(([월화수목금토일])(?:요일)?\)|([월화수목금토일])요일)")
 
@@ -319,6 +321,11 @@ def check(text, kind="auto"):
     if (len(can) >= 3 and len(can) / len(sents) >= 0.15) or (said >= 5 and said * 1000 / size >= 5):
         look.append({"줄": sorted(set(can))[:8], "이름": "'~할 수 있다'가 되풀이됨", "본 말": f"글 전체 {said}번, 문장 끝 {len(can)}번", "번": said,
                      "도움말": "'~합니다, ~됩니다'로 바로 말하거나 묶는다. 될지 안 될지 모르는 일과 자격을 알리는 말이면 둔다"})
+    # 사람 글 167편에서는 한 편만 걸렸고, AI가 새로 쓴 수필과 칼럼, 인사말은 30편에 다섯 편이 걸렸다(2026년 12월).
+    ifs = [no for no, s in sents if IF.search(s)]
+    if len(sents) >= 8 and len(ifs) / len(sents) >= 0.3:
+        look.append({"줄": sorted(set(ifs))[:8], "이름": "'~하면'이 든 문장이 많음", "본 말": f"문장 {len(sents)}개 가운데 {len(ifs)}개", "번": len(ifs),
+                     "도움말": "이치를 푸는 말이면 있었던 일이나 내 생각으로 바로 말한다. 진짜 조건이나 안내면 둔다"})
     ends = [ending(s) for _, s in sents]
     n = len(sents)
     stats = {"문장 수": n, "목록·제목 줄 수": len(items), "글 꼴": "편하게 쓴 글" if casual else "보통 글"}
