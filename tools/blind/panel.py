@@ -8,7 +8,7 @@
 시점: 느낌(평범한 독자), 쓰임(부탁한 사람), 편집(문장 편집자), 받는이(그 글을 실제로 받는 사람), 질림(AI 글에 질린 사람).
 사실 확인은 고르기와 따로 한다. 고르는 사람에게는 사실인지 따지지 말라고 하므로, 두 결과를 함께 보아야 한다.
 """
-import argparse, collections, glob, json, random, statistics as st, sys
+import argparse, re, collections, glob, json, random, statistics as st, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -50,7 +50,7 @@ def vote(d, me, foe, e, v, m):
     f = d / "panel" / f"{me}-{foe}-{e}-{v}-{m}.json"
     if f.exists():
         return
-    swap = random.Random("/".join((e, foe, v, m))).random() < .5
+    swap = (int(e[-2:]) + list(VIEW).index(v) + MODELS.index(m)) % 2 == 1  # 앞뒤를 꼭 반반으로 놓는다
     x, y = body(d, e, me), body(d, e, foe)
     x, y = (y, x) if swap else (x, y)
     raw = body(d, e, "raw")
@@ -64,7 +64,7 @@ def vote(d, me, foe, e, v, m):
             assert side in ("가", "나")
         except (ValueError, KeyError, AttributeError, AssertionError):
             continue
-        f.write_text(json.dumps({"이김": int((side == "가") != swap), "까닭": c.get("까닭", "")}, ensure_ascii=False), encoding="utf-8")
+        f.write_text(json.dumps({"이김": int((side == "가") != swap), "앞": not swap, "까닭": c.get("까닭", "")}, ensure_ascii=False), encoding="utf-8")
         return
 
 
@@ -84,15 +84,33 @@ def facts(d, arm, e, m):
         return
 
 
+def front(e, foe, v, m, j):
+    """우리 글이 앞에 놓였나. 0.11판까지는 앞뒤를 주사위로 정했고 적어 두지 않았다."""
+    return j.get("앞", random.Random("/".join((e, foe, v, m))).random() >= .5)
+
+
+def lean(sets):
+    """심사자마다 앞글을 얼마나 더 고르나. opus는 뒤에 놓인 글을 63% 골랐다."""
+    n = collections.defaultdict(list)
+    for d in {s.partition(":")[0] for s in sets}:
+        for f in glob.glob(f"{d}/panel/*.json"):
+            x = re.fullmatch(rf"(.+)-([^-]+)-({re.escape(Path(d).name)}\d\d)-(.+)-(\w+)\.json", f.split("/")[-1])
+            j = json.load(open(f, encoding="utf-8"))
+            if x:
+                n[x[5]].append((j["이김"] == 1) == front(x[3], x[2], x[4], x[5], j))
+    return {m: st.mean(v) - .5 for m, v in n.items()}
+
+
 def show(me, foe, sets):
-    by, view = collections.defaultdict(list), collections.defaultdict(list)
+    by, view, tilt = collections.defaultdict(list), collections.defaultdict(list), lean(sets)
     for s in sets:
         d, _, only = s.partition(":")
         for f in glob.glob(f"{d}/panel/{me}-{foe}-*.json"):
-            e, v, _m = f.split("/")[-1][len(me) + len(foe) + 2:-5].split("-")
+            e, v, m = f.split("/")[-1][len(me) + len(foe) + 2:-5].split("-")
             if only and e not in only.split(","):
                 continue
-            w = json.load(open(f, encoding="utf-8"))["이김"]
+            j = json.load(open(f, encoding="utf-8"))
+            w = j["이김"] - tilt.get(m, 0) * (1 if front(e, foe, v, m, j) else -1)
             by[d, e].append(w)
             view[v].append(w)
     if not by:
