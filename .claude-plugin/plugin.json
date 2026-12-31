@@ -1,6 +1,6 @@
 {
   "name": "ko-writer",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "글다듬기: 한국어 글을 AI 티, 번역투, 뚝뚝 끊기는 문장 없이 쓰고 고친다.",
   "author": { "name": "ko-writer" },
   "license": "MIT",
