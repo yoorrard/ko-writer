@@ -1,7 +1,7 @@
 """절차를 하나씩 빼거나 바꿔 본다. 이미 만든 글을 받아 다음 단계만 돌리므로 토큰을 아낀다.
 
   python3 flow.py 단계 묶음 새이름 앞이름[,앞이름,앞이름] [한꺼번에 돌릴 수]
-  단계: read(처음 읽는 이) merge(셋을 하나로) pick(셋에서 고르기) narrow(뜻이 달라진 데만 맞추기) fill(채우기, FILL=파일)
+  단계: read(처음 읽는 이) merge(셋을 하나로) pick(셋에서 고르기) pickm(뜻이 덜 달라진 쪽으로 고르기) narrow(뜻이 달라진 데만 맞추기) fill(채우기, FILL=파일)
 """
 import sys,re,json
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).parent)); from blind import ask,body
@@ -31,8 +31,9 @@ def one(e):
     elif step in('merge','mergeq'):
         q=MQ if step=='mergeq' and kind not in ('후기','SNS','수필','칼럼','단편소설','인사말') else ''
         p=f"[부탁]\n{job}\n\n{M}{q}{END}\n\n"+"\n\n".join(f"[글 {k}]\n{x}" for k,x in zip('가나다',X)); t,_=ask(p,MODEL)
-    elif step=='pick':
+    elif step in('pick','pickm'):
         P="위 부탁을 받아 여러 사람이 따로 글을 냈다. 너는 이 글을 받을 사람이고, 처음 읽는다. 소리 내듯 한 번씩 죽 읽고, 덜 걸리고 그 사람이 정말 할 말 같으며 그대로 내도 좋은 쪽을 고른다. 답은 한 글자만 낸다."
+        if step=='pickm': P="위 부탁을 받아 여러 사람이 따로 글을 냈다. 너는 원문을 쓴 사람이다. 원문과 한 문장씩 맞춰 보고, 내가 하지 않은 말을 했거나 내 말을 바꾼 데(바람이 약속으로, 짐작이 단정으로, 한 번 있던 일이 늘 있던 일로, 빠진 까닭)를 글마다 센다. 그런 데가 가장 많은 글은 빼고, 남은 글을 받을 사람이 되어 소리 내듯 읽어 덜 걸리고 그 사람이 정말 할 말 같으며 그대로 내도 좋은 쪽을 고른다. 답은 한 글자만 낸다."
         k=sum(map(ord,e))%len(X); X=X[k:]+X[:k]
         r,_=ask(f"[부탁]\n{job}\n\n{P}\n\n"+"\n\n".join(f"[{c}]\n{x}" for c,x in zip('가나다',X)),MODEL)
         t=X['가나다'.index((re.search('[가나다]',r) or ['가'])[0])]
