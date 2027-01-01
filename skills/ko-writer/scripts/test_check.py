@@ -32,6 +32,17 @@ class SinceGptAndGemini(unittest.TestCase):
         self.hit("'~하면'이 든 문장이 많음", "그 장면 하나가 남았다. 반면 동생은 다 잊었다. 겉면 칠은 벗겨졌다. 냉면 두 그릇을 시켰다. 비가 오면 천막이 무겁다. "
                  "동생을 불렀다. 둘이 들었다. 금방 끝났다. 국수를 먹었다. 나는 그릇을 치웠다.", False)
 
+    def test_image_line(self):
+        found = check("가게를 새로 열었습니다.\n\n![고치기 전과 고친 뒤. 가격이 적혀 있다](before.png)\n\n매주 월요일은 쉽니다.")
+        self.assertNotIn("말투 섞임", names(found, "고칠 것"))
+
+    def test_mood_words(self):
+        self.hit("감성으로 흐린 말", "정답을 말하는 자리가 아니라 서로의 온도를 나누는 자리입니다.")
+        self.hit("감성으로 흐린 말", "지친 하루에 쉼표를 선물하는 공간입니다.")
+        self.hit("감성으로 흐린 말", "물의 온도가 낮아서 양말에 스며든 물이 얼었다. 쉼표를 하나 뺐다.", False)
+        self.hit("뜻이 옅은 꾸밈말", "저희 모임은 결이 다릅니다.")
+        self.hit("뜻이 옅은 꾸밈말", "나뭇결이 다르다. 해결이 비슷하게 늦었다.", False)
+
     def test_exaggeration(self):
         self.hit("과장하는 꾸밈말", "완벽한 휴식과 잊지 못할 추억을 드립니다.")
         self.hit("과장하는 꾸밈말", "바다는 감동을 선사하고 마음을 사로잡는다.")
