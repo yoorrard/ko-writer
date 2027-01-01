@@ -47,7 +47,7 @@
 ```
 python3 skills/ko-writer/scripts/test_check.py
 claude plugin validate .
-python3 tools/build_zip.py        # dist/에 앱마다 올릴 ZIP 셋과 chat.md. 릴리스에 올린다
+python3 tools/build_zip.py        # download/에 앱마다 올릴 ZIP 셋. 스킬이나 chat.md를 고쳤으면 다시 만들어 함께 커밋한다
 ```
 
 - 검사 규칙을 넣거나 기준 숫자를 바꾸면 `test_check.py`에 걸려야 할 글과 걸리지 말아야 할 글을 하나씩 넣는다.

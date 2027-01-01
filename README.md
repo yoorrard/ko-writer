@@ -43,7 +43,7 @@ Claude Code, Codex, Gemini CLI처럼 명령을 실행할 수 있는 프로그램
 | Gemini CLI | `gemini skills install https://github.com/yoorrard/ko-writer.git --path skills/ko-writer --consent` |
 | Cursor, Grok Build 등 | `npx skills add yoorrard/ko-writer -g` |
 
-**채팅 앱에서는** 설치할 것이 없습니다. [chat.md](chat.md)를 내려받아 대화창에 붙이고 글을 주면 됩니다. 앱의 스킬 메뉴에 올려 두고 쓰려면 [릴리스](https://github.com/yoorrard/ko-writer/releases/latest)에서 쓰는 앱의 ZIP을 받으세요. 어디에 올리는지는 [INSTALL.md](INSTALL.md)에 적어 두었습니다.
+**채팅 앱에서는** 설치할 것이 없습니다. [chat.md](chat.md)를 내려받아 대화창에 붙이고 글을 주면 됩니다. 앱의 스킬 메뉴에 올려 두고 쓰려면 쓰는 앱의 ZIP을 받으세요: [Claude](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer.zip), [ChatGPT](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer-chatgpt.zip), [Gemini와 Grok](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer-gemini-grok.zip). 어디에 올리는지는 [INSTALL.md](INSTALL.md)에 적어 두었습니다.
 
 ## 쓰는 법
 

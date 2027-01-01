@@ -4,12 +4,11 @@
   ko-writer.zip               Claude. 스킬 폴더를 통째로 넣는다
   ko-writer-chatgpt.zip       ChatGPT. 맨 위에 폴더 하나
   ko-writer-gemini-grok.zip   Gemini, Grok. 맨 위에 SKILL.md
-  chat.md                     스킬을 올릴 수 없는 대화창에 붙이는 한 파일
+README가 이 파일들을 바로 가리키니 스킬이나 chat.md를 고치면 다시 만들어 함께 올린다.
 Claude가 아닌 채팅 앱은 글을 따로 읽어 줄 하위 에이전트를 부르지 못한다. 그래서 chat.md를 스킬 모양으로 싸서 넣는다.
 시험 파일과 캐시는 넣지 않는다.
 """
 import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -30,7 +29,7 @@ def pack(path, files):
 
 
 def main():
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "dist")
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "download")
     out.mkdir(parents=True, exist_ok=True)
     head = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
     name = re.search(r"^name:\s*(\S+)", head, re.M).group(1)
@@ -47,7 +46,6 @@ def main():
     one = f"---\nname: {NAME}\ndescription: >-\n  {desc}\n---\n\n{chat}".encode()
     pack(out / f"{NAME}-chatgpt.zip", [(f"{NAME}/SKILL.md", one)])
     pack(out / f"{NAME}-gemini-grok.zip", [("SKILL.md", one)])
-    shutil.copyfile(ROOT / "chat.md", out / "chat.md")
     print(f"설명 {len(desc)}자, chat.md {len(chat):,}자")
 
 

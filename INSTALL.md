@@ -50,18 +50,18 @@ https://raw.githubusercontent.com/yoorrard/ko-writer/main/chat.md 를 읽고 그
 (여기에 글)
 ```
 
-늘 쓰려면 chat.md의 내용을 ChatGPT 프로젝트의 지침, Gemini의 Gem, Grok의 지침 칸에 붙여 넣으세요. 5천 자가 조금 안 됩니다. 지침 칸이 그보다 짧은 앱이면 파일로 붙이세요.
+늘 쓰려면 chat.md의 내용을 ChatGPT 프로젝트의 지침, Gemini의 Gem, Grok의 지침 칸에 붙여 넣으세요. 5천 자쯤 됩니다. 지침 칸이 그보다 짧은 앱이면 파일로 붙이세요.
 
 ### 스킬로 설치하기
 
-[릴리스](https://github.com/yoorrard/ko-writer/releases/latest)에서 파일을 내려받아 올립니다. ZIP은 풀지 않습니다.
+[download](download) 폴더에서 쓰는 앱의 파일을 내려받아 올립니다. ZIP은 풀지 않습니다.
 
 | 앱 | 올릴 파일 | 올리는 곳 |
 |---|---|---|
-| Claude | `ko-writer.zip` | 설정에서 코드 실행을 켜고, 왼쪽 막대의 Plugins(예전 화면은 Customize → Skills)에서 올리기 |
-| ChatGPT | `ko-writer-chatgpt.zip` | Plugins 안의 Skills → Create → Upload from your computer. 지금은 Business, Enterprise, Edu 같은 작업 공간 요금제에만 열려 있다고 합니다. 안 보이면 chat.md를 쓰세요 |
-| Gemini | `ko-writer-gemini-grok.zip` | 웹의 Skills → Create → Upload |
-| Grok | `ko-writer-gemini-grok.zip` | 왼쪽 막대의 Skills → New Skill → Upload skill file |
+| Claude | [ko-writer.zip](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer.zip) | 설정에서 코드 실행을 켜고, 왼쪽 막대의 Plugins(예전 화면은 Customize → Skills)에서 올리기 |
+| ChatGPT | [ko-writer-chatgpt.zip](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer-chatgpt.zip) | Plugins 안의 Skills → Create → Upload from your computer. 지금은 Business, Enterprise, Edu 같은 작업 공간 요금제에만 열려 있다고 합니다. 안 보이면 chat.md를 쓰세요 |
+| Gemini | [ko-writer-gemini-grok.zip](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer-gemini-grok.zip) | 웹의 Skills → Create → Upload |
+| Grok | [ko-writer-gemini-grok.zip](https://github.com/yoorrard/ko-writer/raw/main/download/ko-writer-gemini-grok.zip) | 왼쪽 막대의 Skills → New Skill → Upload skill file |
 
 ChatGPT, Gemini, Grok에 올리는 파일에는 chat.md와 같은 내용이 들어 있습니다. 올리는 자리는 2027년 1월에 도움말과 안내 글을 보고 적었고, 네 앱 모두 직접 올려 보지는 못했습니다. 화면이 다르거나 올라가지 않으면 [이슈](https://github.com/yoorrard/ko-writer/issues)로 알려 주세요.
 
