@@ -3,7 +3,7 @@
 사람이 읽어도 되고, AI에게 읽혀서 설치를 맡겨도 됩니다. 쓰는 프로그램에 아래 한 줄을 그대로 보내세요.
 
 ```
-https://github.com/yoorrard/ko-writer 의 INSTALL.md를 읽고 ko-writer 스킬을 설치해 줘.
+https://github.com/yoorrard/ko-writer 이 스킬 설치해 줘
 ```
 
 파일을 만들 수 있는 프로그램(Claude Code, Codex, Gemini CLI, Grok Build, Cursor)은 스스로 설치합니다. 채팅 앱은 설정에 파일을 대신 올려 주지 못하니 [채팅 앱](#채팅-앱) 쪽을 따르세요.
